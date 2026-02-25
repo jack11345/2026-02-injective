@@ -90,8 +90,7 @@ Peggo is a Go implementation of the Peggy Orchestrator for the Injective Chain.
 |[peggo/orchestrator/cosmos/client/context.go](https://github.com/code-423n4/2026-02-injective/blob/main/peggo/orchestrator/cosmos/client/context.go)| 133 |
 |[peggo/orchestrator/cosmos/codec/codec.go](https://github.com/code-423n4/2026-02-injective/blob/main/peggo/orchestrator/cosmos/codec/codec.go)| 37 |
 |[peggo/orchestrator/cosmos/keyring.go](https://github.com/code-423n4/2026-02-injective/blob/main/peggo/orchestrator/cosmos/keyring.go)| 173 |
-|[peggo/orchestrator/cosmos/network.go](https://github.com/code-423n4/2026-02-injective/blob/main/peggo/orchestrator/cosmos/network.go)| 79 
-|
+|[peggo/orchestrator/cosmos/network.go](https://github.com/code-423n4/2026-02-injective/blob/main/peggo/orchestrator/cosmos/network.go)| 79 |
 |[peggo/orchestrator/cosmos/peggy/broadcast.go](https://github.com/code-423n4/2026-02-injective/blob/main/peggo/orchestrator/cosmos/peggy/broadcast.go)| 295 |
 |[peggo/orchestrator/cosmos/peggy/query.go](https://github.com/code-423n4/2026-02-injective/blob/main/peggo/orchestrator/cosmos/peggy/query.go)| 227 |
 |[peggo/orchestrator/cosmos/tendermint/client.go](https://github.com/code-423n4/2026-02-injective/blob/main/peggo/orchestrator/cosmos/tendermint/client.go)| 30 |
