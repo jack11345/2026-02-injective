@@ -45,6 +45,10 @@ There is a bug in the Injective Peggy bridge's attestation processing logic. Whe
 
 Price ID is not updated in rate-limit configuration (we're aware and a fix is under way)
 
+### Rate Limit Pre-Existing Mint Amounts
+
+We are aware the creating a rate limit does not consider amounts of existing token deposits and a fix is already made.
+
 ### Blacklist DoS
 
 We are aware that blacklisted addresses can block withdrawals unless the blacklist is updated in the peggy module.
