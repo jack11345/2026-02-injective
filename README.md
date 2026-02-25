@@ -6,8 +6,8 @@
     - Judge awards: $5,000 in USDC 
     - Scout awards: $500 in USDC 
 - [Read our guidelines for more details](https://docs.code4rena.com/competitions)
-- Starts February 24, 2026 20:00 UTC 
-- Ends March 16, 2026 20:00 UTC
+- Starts February 25, 2026 20:00 UTC 
+- Ends March 17, 2026 20:00 UTC
 
 ### ❗ Important notes for wardens
 
