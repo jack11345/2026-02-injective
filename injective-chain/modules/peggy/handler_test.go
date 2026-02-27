@@ -315,3 +315,49 @@ func Test_MsgSetOrchestratorAddresses(t *testing.T) {
 	getOrchestratorValidator, _ := s.App.PeggyKeeper.GetOrchestratorValidator(s.Ctx, cosmosAddress)
 	assert.Equal(t, validatorAddr, getOrchestratorValidator)
 }
+
+func Test_DepositClaimRejectsAlreadyObservedNonce(t *testing.T) {
+	t.Parallel()
+
+	s := testpeggy.NewTestSuite(t)
+
+	var (
+		orchestratorAddr1, _ = sdk.AccAddressFromBech32("inj1f2kdg34689x93cvw2y59z7y46dvz2fk8g3cggx")
+		orchestratorAddr2, _ = sdk.AccAddressFromBech32("inj13c0m2t3hmaqp43rw0t97utvy5dc7ckte8f9tea")
+		validatorAddr1       = sdk.ValAddress(orchestratorAddr1)
+		validatorAddr2       = sdk.ValAddress(orchestratorAddr2)
+		receiverAddr, _      = sdk.AccAddressFromBech32("inj1dqryh824u0w7p6ajk2gsr29tgj6d0nkfwsgs46")
+	)
+
+	s.App.PeggyKeeper.StakingKeeper = testpeggy.NewStakingKeeperWeightedMock(
+		testpeggy.MockStakingValidatorData{Operator: validatorAddr1, Power: 100},
+		testpeggy.MockStakingValidatorData{Operator: validatorAddr2, Power: 1},
+	)
+	s.App.PeggyKeeper.SetOrchestratorValidator(s.Ctx, validatorAddr1, orchestratorAddr1)
+	s.App.PeggyKeeper.SetOrchestratorValidator(s.Ctx, validatorAddr2, orchestratorAddr2)
+
+	firstClaim := &types.MsgDepositClaim{
+		EventNonce:     1,
+		TokenContract:  "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+		Amount:         math.NewInt(1),
+		EthereumSender: "0xf9613b532673Cc223aBa451dFA8539B87e1F666D",
+		CosmosReceiver: receiverAddr.String(),
+		Orchestrator:   orchestratorAddr1.String(),
+	}
+
+	_, err := s.PeggyMsgServer().DepositClaim(s.Ctx, firstClaim)
+	require.NoError(t, err)
+	NewBlockHandler(s.App.PeggyKeeper).EndBlocker(s.Ctx)
+
+	claim := &types.MsgDepositClaim{
+		EventNonce:     1,
+		TokenContract:  "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+		Amount:         math.NewInt(1),
+		EthereumSender: "0xf9613b532673Cc223aBa451dFA8539B87e1F666D",
+		CosmosReceiver: receiverAddr.String(),
+		Orchestrator:   orchestratorAddr2.String(),
+	}
+
+	_, err = s.PeggyMsgServer().DepositClaim(s.Ctx, claim)
+	require.ErrorIs(t, err, types.ErrOutdated)
+}

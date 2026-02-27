@@ -341,6 +341,10 @@ func (k msgServer) DepositClaim(c context.Context, msg *types.MsgDepositClaim) (
 	defer doneFn()
 
 	ctx := sdk.UnwrapSDKContext(c)
+	if msg.GetEventNonce() <= k.GetLastObservedEventNonce(ctx) {
+		metrics.ReportFuncError(k.svcTags)
+		return nil, errors.Wrapf(types.ErrOutdated, "event nonce %d already observed", msg.GetEventNonce())
+	}
 
 	orchestrator := sdk.MustAccAddressFromBech32(msg.Orchestrator)
 	validator, found := k.GetOrchestratorValidator(ctx, orchestrator)
@@ -394,6 +398,10 @@ func (k msgServer) WithdrawClaim(c context.Context, msg *types.MsgWithdrawClaim)
 	defer doneFn()
 
 	ctx := sdk.UnwrapSDKContext(c)
+	if msg.GetEventNonce() <= k.GetLastObservedEventNonce(ctx) {
+		metrics.ReportFuncError(k.svcTags)
+		return nil, errors.Wrapf(types.ErrOutdated, "event nonce %d already observed", msg.GetEventNonce())
+	}
 
 	orchestrator := sdk.MustAccAddressFromBech32(msg.Orchestrator)
 	validator, found := k.GetOrchestratorValidator(ctx, orchestrator)
@@ -435,6 +443,10 @@ func (k msgServer) ERC20DeployedClaim(c context.Context, msg *types.MsgERC20Depl
 	defer doneFn()
 
 	ctx := sdk.UnwrapSDKContext(c)
+	if msg.GetEventNonce() <= k.GetLastObservedEventNonce(ctx) {
+		metrics.ReportFuncError(k.svcTags)
+		return nil, errors.Wrapf(types.ErrOutdated, "event nonce %d already observed", msg.GetEventNonce())
+	}
 
 	orch := sdk.MustAccAddressFromBech32(msg.Orchestrator)
 	validator, found := k.GetOrchestratorValidator(ctx, orch)
@@ -476,6 +488,10 @@ func (k msgServer) ValsetUpdateClaim(c context.Context, msg *types.MsgValsetUpda
 	defer doneFn()
 
 	ctx := sdk.UnwrapSDKContext(c)
+	if msg.GetEventNonce() <= k.GetLastObservedEventNonce(ctx) {
+		metrics.ReportFuncError(k.svcTags)
+		return nil, errors.Wrapf(types.ErrOutdated, "event nonce %d already observed", msg.GetEventNonce())
+	}
 
 	orchaddr := sdk.MustAccAddressFromBech32(msg.Orchestrator)
 	validator, found := k.GetOrchestratorValidator(ctx, orchaddr)
